@@ -44,7 +44,7 @@ export default function LoginPage() {
               </h1>
             </div>
             <CardTitle className="text-2xl font-headline">
-              Admin Sign In
+              Sign In
             </CardTitle>
             <CardDescription>
               Enter your credentials to access the dashboard.
