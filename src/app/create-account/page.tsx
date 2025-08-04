@@ -14,7 +14,7 @@ const accountTypes = [
     icon: Building,
     title: "HOA Administrator",
     description: "For board members and property managers who oversee the entire community.",
-    href: "#",
+    href: "/create-account/hoa",
   },
   {
     icon: Home,
