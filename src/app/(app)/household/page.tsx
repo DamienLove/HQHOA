@@ -113,7 +113,7 @@ export default function HouseholdPage() {
 
           <div>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xl font-bold font-headline">Household Members</h2>
+              <h2 className="text-xl font-bold font-headline">Household Members / Tenants</h2>
               <Dialog open={isAddMemberDialogOpen} onOpenChange={setAddMemberDialogOpen}>
                 <DialogTrigger asChild>
                   <Button>
