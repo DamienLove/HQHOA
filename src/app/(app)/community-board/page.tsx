@@ -8,9 +8,28 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { PlusCircle, MessageSquare, ThumbsUp } from "lucide-react";
+import { PlusCircle, MessageSquare, ThumbsUp, Paperclip, File as FileIcon, Image as ImageIcon } from "lucide-react";
+import Image from "next/image";
 
-const initialPosts = [
+interface Post {
+    id: number;
+    author: string;
+    avatar: string;
+    handle: string;
+    time: string;
+    title: string;
+    content: string;
+    attachment?: {
+        name: string;
+        url: string;
+        type: 'image' | 'document';
+    };
+    likes: number;
+    comments: number;
+}
+
+
+const initialPosts: Post[] = [
   {
     id: 1,
     author: "Jane Doe",
@@ -41,21 +60,42 @@ const initialPosts = [
     time: "1d ago",
     title: "Lost Cat: Mittens",
     content: "Has anyone seen our cat, Mittens? She's a small gray tabby with white paws. She slipped out last night near Oak Street. She's very friendly but might be scared. Please contact us if you see her.",
+    attachment: {
+        name: "mittens.jpg",
+        url: "https://placehold.co/600x400.png",
+        type: 'image'
+    },
     likes: 45,
     comments: 15,
   },
 ];
 
 export default function CommunityBoardPage() {
-  const [posts, setPosts] = useState(initialPosts);
+  const [posts, setPosts] = useState<Post[]>(initialPosts);
   const [newPostTitle, setNewPostTitle] = useState("");
   const [newPostContent, setNewPostContent] = useState("");
+  const [newPostAttachment, setNewPostAttachment] = useState<File | null>(null);
   const [isDialogOpen, setDialogOpen] = useState(false);
 
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      setNewPostAttachment(e.target.files[0]);
+    }
+  };
+  
   const handleCreatePost = () => {
     if (!newPostTitle.trim() || !newPostContent.trim()) return;
 
-    const newPost = {
+    let attachmentData: Post['attachment'] | undefined = undefined;
+    if (newPostAttachment) {
+        attachmentData = {
+            name: newPostAttachment.name,
+            url: URL.createObjectURL(newPostAttachment),
+            type: newPostAttachment.type.startsWith('image/') ? 'image' : 'document'
+        }
+    }
+
+    const newPost: Post = {
       id: posts.length + 1,
       author: "Jane Doe",
       avatar: "https://i.pravatar.cc/150?u=a042581f4e29026704d",
@@ -63,6 +103,7 @@ export default function CommunityBoardPage() {
       time: "Just now",
       title: newPostTitle,
       content: newPostContent,
+      attachment: attachmentData,
       likes: 0,
       comments: 0,
     };
@@ -70,6 +111,7 @@ export default function CommunityBoardPage() {
     setPosts([newPost, ...posts]);
     setNewPostTitle("");
     setNewPostContent("");
+    setNewPostAttachment(null);
     setDialogOpen(false);
   };
 
@@ -117,6 +159,20 @@ export default function CommunityBoardPage() {
                   rows={5}
                 />
               </div>
+               <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="attachment" className="text-right">
+                  <span className="flex items-center justify-end gap-2">
+                     <Paperclip className="h-4 w-4"/>
+                     Attachment
+                  </span>
+                </Label>
+                 <Input
+                  id="attachment"
+                  type="file"
+                  onChange={handleFileChange}
+                  className="col-span-3"
+                />
+              </div>
             </div>
             <DialogFooter>
               <DialogClose asChild>
@@ -144,8 +200,30 @@ export default function CommunityBoardPage() {
                    <CardTitle className="text-lg pt-1">{post.title}</CardTitle>
                 </div>
               </CardHeader>
-              <CardContent className="px-6 pb-4 text-foreground/80">
+              <CardContent className="px-6 pb-4 text-foreground/80 space-y-4">
                 <p>{post.content}</p>
+                {post.attachment && (
+                  <div className="pt-2">
+                    {post.attachment.type === 'image' ? (
+                      <Image
+                        src={post.attachment.url}
+                        alt={post.attachment.name}
+                        width={600}
+                        height={400}
+                        className="rounded-lg border object-cover w-full"
+                        data-ai-hint="community post image"
+                      />
+                    ) : (
+                       <a href={post.attachment.url} download={post.attachment.name} className="flex items-center gap-3 rounded-lg border p-3 hover:bg-muted/50 transition-colors">
+                          <FileIcon className="h-6 w-6 text-primary"/>
+                          <div>
+                            <p className="font-medium">{post.attachment.name}</p>
+                            <p className="text-sm text-muted-foreground">Click to download</p>
+                          </div>
+                       </a>
+                    )}
+                  </div>
+                )}
               </CardContent>
               <CardFooter className="bg-muted/50 px-6 py-3 flex items-center justify-start gap-6">
                 <Button variant="ghost" size="sm" className="flex items-center gap-2 text-muted-foreground">
