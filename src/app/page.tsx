@@ -1,10 +1,17 @@
-
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { LogIn } from "lucide-react";
+import { LogIn, UserPlus } from "lucide-react";
 import Link from "next/link";
+import { Separator } from "@/components/ui/separator";
 
 const Logo = () => (
   <svg
@@ -28,20 +35,31 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         <Card>
           <CardHeader className="text-center">
-             <div className="flex items-center justify-center gap-3 mb-4">
-                <div className="p-3 rounded-lg bg-primary/20 text-primary">
-                  <Logo />
-                </div>
-                <h1 className="text-4xl font-bold font-headline tracking-tighter">HOAme</h1>
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <div className="p-3 rounded-lg bg-primary/20 text-primary">
+                <Logo />
               </div>
-            <CardTitle className="text-2xl font-headline">Admin Sign In</CardTitle>
-            <CardDescription>Enter your credentials to access the dashboard.</CardDescription>
+              <h1 className="text-4xl font-bold font-headline tracking-tighter">
+                HOAme
+              </h1>
+            </div>
+            <CardTitle className="text-2xl font-headline">
+              Admin Sign In
+            </CardTitle>
+            <CardDescription>
+              Enter your credentials to access the dashboard.
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <form className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" placeholder="admin@example.com" required />
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="admin@example.com"
+                  required
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="password">Password</Label>
@@ -55,9 +73,23 @@ export default function LoginPage() {
               </Button>
             </form>
           </CardContent>
+          <CardFooter className="flex-col gap-4">
+            <div className="relative w-full">
+              <Separator />
+              <span className="absolute left-1/2 -translate-x-1/2 -top-2.5 bg-card px-2 text-xs text-muted-foreground">
+                OR
+              </span>
+            </div>
+            <Button className="w-full" variant="outline" asChild>
+              <Link href="#">
+                <UserPlus className="mr-2 h-5 w-5" />
+                Create Account
+              </Link>
+            </Button>
+          </CardFooter>
         </Card>
       </div>
-       <footer className="mt-8 text-sm text-muted-foreground">
+      <footer className="mt-8 text-sm text-muted-foreground">
         © {new Date().getFullYear()} HOAme. All Rights Reserved.
       </footer>
     </main>
