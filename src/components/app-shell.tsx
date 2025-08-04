@@ -22,7 +22,8 @@ import {
   LayoutDashboard,
   LogOut,
   Building,
-  ClipboardCheck
+  ClipboardCheck,
+  Vote
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { usePathname } from "next/navigation";
@@ -53,6 +54,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     { href: "/finances", label: "Finances", icon: Wallet },
     { href: "/documents", label: "Documents", icon: FileText },
     { href: "/community-board", label: "Community Board", icon: LayoutDashboard },
+    { href: "/voting", label: "Voting", icon: Vote },
     { href: "/messages", label: "Messages", icon: MessageCircle },
     { href: "/household", label: "My Household", icon: Users },
   ];
