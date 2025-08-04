@@ -68,7 +68,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <div className="p-2 rounded-lg bg-primary/20 text-primary">
                 <Logo />
               </div>
-              <h1 className="text-xl font-bold font-headline tracking-tighter">HOAS Connect</h1>
+              <h1 className="text-xl font-bold font-headline tracking-tighter">Better HOA</h1>
             </Link>
         </SidebarHeader>
         <SidebarContent>
@@ -118,7 +118,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="p-1.5 rounded-lg bg-primary/20 text-primary">
               <Logo />
             </div>
-            <h1 className="text-lg font-bold font-headline tracking-tighter">HOAS Connect</h1>
+            <h1 className="text-lg font-bold font-headline tracking-tighter">Better HOA</h1>
           </Link>
         </div>
         <div className="h-[calc(100vh-53px)] md:h-screen overflow-hidden">

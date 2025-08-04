@@ -1,3 +1,4 @@
+
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -53,7 +54,7 @@ export default function CreateAccountPage() {
                 <Logo />
               </div>
               <h1 className="text-4xl font-bold font-headline tracking-tighter">
-                HOAS Connect
+                Better HOA
               </h1>
             </div>
             <CardTitle className="text-2xl font-headline">
@@ -96,7 +97,7 @@ export default function CreateAccountPage() {
         </Card>
       </div>
        <footer className="mt-8 text-sm text-muted-foreground">
-        © {new Date().getFullYear()} HOAS Connect. All Rights Reserved.
+        © {new Date().getFullYear()} Better HOA. All Rights Reserved.
       </footer>
     </main>
   );
