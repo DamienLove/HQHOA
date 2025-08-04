@@ -21,6 +21,7 @@ import {
   LayoutDashboard,
   LogOut,
   Home,
+  Building,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { usePathname } from "next/navigation";
@@ -35,6 +36,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     { href: "/documents", label: "Documents", icon: FileText },
     { href: "/finances", label: "Finances", icon: Wallet },
     { href: "/household", label: "My Household", icon: Users },
+    { href: "/hoa", label: "HOA Profile", icon: Building },
   ];
 
   return (
