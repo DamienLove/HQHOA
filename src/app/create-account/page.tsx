@@ -20,7 +20,7 @@ const accountTypes = [
     icon: Home,
     title: "Resident / Homeowner",
     description: "For property owners who are members of the HOA.",
-    href: "#",
+    href: "/create-account/resident",
   },
   {
     icon: KeyRound,
