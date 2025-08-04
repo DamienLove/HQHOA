@@ -31,7 +31,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   const menuItems = [
-    { href: "/", label: "Community Board", icon: LayoutDashboard },
+    { href: "/community-board", label: "Community Board", icon: LayoutDashboard },
     { href: "/messages", label: "Messages", icon: MessageCircle },
     { href: "/documents", label: "Documents", icon: FileText },
     { href: "/finances", label: "Finances", icon: Wallet },
@@ -81,9 +81,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
            <SidebarMenu>
              <SidebarMenuItem>
-               <SidebarMenuButton icon={LogOut}>
-                 <span>Logout</span>
-               </SidebarMenuButton>
+                <Link href="/">
+                  <SidebarMenuButton icon={LogOut}>
+                    <span>Logout</span>
+                  </SidebarMenuButton>
+                </Link>
              </SidebarMenuItem>
            </SidebarMenu>
         </SidebarFooter>
