@@ -128,12 +128,12 @@ export default function HouseholdPage() {
                   </DialogHeader>
                   <div className="grid gap-4 py-4">
                     <div className="space-y-2">
-                        <Label htmlFor="new-member-name">Full Name</Label>
+                        <Label htmlFor="new-member-name">Display Name</Label>
                         <Input 
                             id="new-member-name"
                             value={newMemberName}
                             onChange={(e) => setNewMemberName(e.target.value)}
-                            placeholder="e.g. John Doe"
+                            placeholder="e.g. John"
                         />
                     </div>
                      <div className="space-y-2">
