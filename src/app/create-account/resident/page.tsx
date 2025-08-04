@@ -43,7 +43,7 @@ export default function CreateResidentAccountPage() {
               </h1>
             </div>
             <CardTitle className="text-2xl font-headline">
-              Create a Resident Account
+              Create a Homeowner Account
             </CardTitle>
             <CardDescription>
               Join your community and stay connected.
