@@ -5,9 +5,10 @@ import { useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose, DialogDescription } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { UserPlus, Edit, Shield } from "lucide-react";
 
 interface Member {
@@ -28,14 +29,19 @@ type UserRole = 'HOA' | 'RESIDENT';
 export default function HouseholdPage() {
   const [members, setMembers] = useState<Member[]>(initialMembers);
   const [selectedMember, setSelectedMember] = useState<Member | null>(null);
-  const [isMemberDialogOpen, setMemberDialogOpen] = useState(false);
+  const [isEditMemberDialogOpen, setEditMemberDialogOpen] = useState(false);
   
+  const [isAddMemberDialogOpen, setAddMemberDialogOpen] = useState(false);
+  const [newMemberName, setNewMemberName] = useState("");
+  const [newMemberRole, setNewMemberRole] = useState<Member['role'] | ''>('');
+
+
   // Simulate user role. Change to 'RESIDENT' to see the homeowner view.
   const [userRole] = useState<UserRole>('HOA');
   
-  const handleEditMember = (member: Member) => {
+  const handleEditMemberClick = (member: Member) => {
     setSelectedMember(member);
-    setMemberDialogOpen(true);
+    setEditMemberDialogOpen(true);
   };
   
   const handlePromoteMember = () => {
@@ -44,9 +50,25 @@ export default function HouseholdPage() {
     setMembers(members.map(m => 
       m.id === selectedMember.id ? { ...m, role: 'Board Member' } : m
     ));
-    setMemberDialogOpen(false);
+    setEditMemberDialogOpen(false);
     setSelectedMember(null);
   }
+
+  const handleAddMember = () => {
+    if (!newMemberName.trim() || !newMemberRole) return;
+
+    const newMember: Member = {
+      id: members.length + 1,
+      name: newMemberName,
+      role: newMemberRole as Member['role'],
+      avatar: `https://i.pravatar.cc/150?u=${new Date().getTime()}`, // unique avatar
+    };
+
+    setMembers([...members, newMember]);
+    setNewMemberName("");
+    setNewMemberRole("");
+    setAddMemberDialogOpen(false);
+  };
 
   return (
     <div className="flex flex-col h-full">
@@ -88,17 +110,57 @@ export default function HouseholdPage() {
           <div>
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-bold font-headline">Household Members</h2>
-              <Button>
-                <UserPlus className="mr-2 h-4 w-4" />
-                Add Member
-              </Button>
+              <Dialog open={isAddMemberDialogOpen} onOpenChange={setAddMemberDialogOpen}>
+                <DialogTrigger asChild>
+                  <Button>
+                    <UserPlus className="mr-2 h-4 w-4" />
+                    Add Member
+                  </Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>Add a New Household Member</DialogTitle>
+                    <DialogDescription>Invite a family member or resident to your household.</DialogDescription>
+                  </DialogHeader>
+                  <div className="grid gap-4 py-4">
+                    <div className="space-y-2">
+                        <Label htmlFor="new-member-name">Full Name</Label>
+                        <Input 
+                            id="new-member-name"
+                            value={newMemberName}
+                            onChange={(e) => setNewMemberName(e.target.value)}
+                            placeholder="e.g. John Doe"
+                        />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="new-member-role">Role</Label>
+                        <Select onValueChange={(value) => setNewMemberRole(value as Member['role'])} value={newMemberRole}>
+                            <SelectTrigger id="new-member-role">
+                                <SelectValue placeholder="Select a role" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="Spouse">Spouse</SelectItem>
+                                <SelectItem value="Child">Child</SelectItem>
+                                <SelectItem value="Homeowner">Homeowner</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                  </div>
+                  <DialogFooter>
+                    <DialogClose asChild>
+                        <Button variant="secondary">Cancel</Button>
+                    </DialogClose>
+                    <Button onClick={handleAddMember} disabled={!newMemberName || !newMemberRole}>Add Member</Button>
+                  </DialogFooter>
+                </DialogContent>
+              </Dialog>
             </div>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {members.map((member) => (
                 <Card key={member.id} className="transition-shadow hover:shadow-lg">
                    <CardContent className="p-6 flex flex-col items-center text-center relative">
                      {userRole === 'HOA' && (
-                        <Button variant="ghost" size="icon" className="absolute top-2 right-2" onClick={() => handleEditMember(member)}>
+                        <Button variant="ghost" size="icon" className="absolute top-2 right-2" onClick={() => handleEditMemberClick(member)}>
                             <Edit className="h-4 w-4" />
                         </Button>
                      )}
@@ -121,7 +183,7 @@ export default function HouseholdPage() {
       </main>
       
       {selectedMember && (
-         <Dialog open={isMemberDialogOpen} onOpenChange={setMemberDialogOpen}>
+         <Dialog open={isEditMemberDialogOpen} onOpenChange={setEditMemberDialogOpen}>
           <DialogContent>
             <DialogHeader>
               <DialogTitle>Edit Member: {selectedMember.name}</DialogTitle>
@@ -135,7 +197,7 @@ export default function HouseholdPage() {
             </div>
              <DialogFooter>
                 <DialogClose asChild>
-                    <Button variant="secondary">Close</Button>
+                    <Button variant="secondary" onClick={() => setSelectedMember(null)}>Close</Button>
                 </DialogClose>
             </DialogFooter>
           </DialogContent>
