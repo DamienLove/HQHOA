@@ -18,7 +18,7 @@ const accountTypes = [
   },
   {
     icon: Home,
-    title: "Homeowner",
+    title: "Homeowner / Household",
     description: "For property owners who are members of the HOA.",
     href: "/create-account/resident",
   },
