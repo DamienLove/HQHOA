@@ -24,8 +24,8 @@ const accountTypes = [
   },
   {
     icon: KeyRound,
-    title: "Tenant / Renter",
-    description: "For renters living in the community who need access to relevant information.",
+    title: "Tenant / Landlord",
+    description: "For renters or landlords who need access to relevant information.",
     href: "#",
   },
 ];
