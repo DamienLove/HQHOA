@@ -26,7 +26,7 @@ export default function MessagesPage() {
         <div className="p-4 border-b">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-xl font-bold font-headline">Messages</h2>
-            <Button variant="ghost" size="icon">
+            <Button size="icon">
               <PlusCircle className="h-5 w-5" />
             </Button>
           </div>
