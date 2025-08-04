@@ -57,16 +57,16 @@ export default function CreateResidentAccountPage() {
                   <Input id="fullName" placeholder="Jane Doe" required />
                 </div>
                  <div className="space-y-2">
+                  <Label htmlFor="displayName">Display Name</Label>
+                  <Input id="displayName" placeholder="Jane" required />
+                </div>
+                 <div className="space-y-2">
                   <Label htmlFor="email">Email Address</Label>
                   <Input id="email" type="email" placeholder="resident@example.com" required />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="password">Password</Label>
                   <Input id="password" type="password" required />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="confirmPassword">Confirm Password</Label>
-                  <Input id="confirmPassword" type="password" required />
                 </div>
                 <div className="space-y-2 md:col-span-2">
                   <Label htmlFor="invitationCode">HOA Invitation Code</Label>
