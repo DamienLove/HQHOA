@@ -20,12 +20,27 @@ import {
   Wallet,
   LayoutDashboard,
   LogOut,
-  Home,
   Building,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { usePathname } from "next/navigation";
 import Link from 'next/link';
+
+const Logo = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-6 w-6"
+  >
+    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+    <polyline points="9 22 9 12 15 12 15 22" />
+  </svg>
+);
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -45,9 +60,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <SidebarHeader className="p-4">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-primary/20 text-primary">
-                <Home className="h-6 w-6" />
+                <Logo />
               </div>
-              <h1 className="text-xl font-bold font-headline">HOAS Connect</h1>
+              <h1 className="text-xl font-bold font-headline tracking-tighter">HOAme</h1>
             </div>
         </SidebarHeader>
         <SidebarContent>
@@ -95,9 +110,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <SidebarTrigger/>
           <div className="flex items-center gap-2">
             <div className="p-1.5 rounded-lg bg-primary/20 text-primary">
-              <Home className="h-5 w-5" />
+              <Logo />
             </div>
-            <h1 className="text-lg font-bold font-headline">HOAS Connect</h1>
+            <h1 className="text-lg font-bold font-headline tracking-tighter">HOAme</h1>
           </div>
         </div>
         <div className="h-[calc(100vh-53px)] md:h-screen overflow-hidden">
