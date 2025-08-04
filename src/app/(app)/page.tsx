@@ -7,7 +7,7 @@ export default function AppRootPage() {
   const router = useRouter();
 
   useEffect(() => {
-    router.replace('/community-board');
+    router.replace('/household');
   }, [router]);
 
   return null;
