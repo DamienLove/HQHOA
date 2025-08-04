@@ -81,7 +81,7 @@ export default function LoginPage() {
               </span>
             </div>
             <Button className="w-full" variant="outline" asChild>
-              <Link href="#">
+              <Link href="/create-account">
                 <UserPlus className="mr-2 h-5 w-5" />
                 Create Account
               </Link>
