@@ -1,9 +1,16 @@
+'use client';
+
+import { useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogTrigger, DialogClose } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { PlusCircle, MessageSquare, ThumbsUp } from "lucide-react";
 
-const posts = [
+const initialPosts = [
   {
     id: 1,
     author: "Jane Doe",
@@ -40,14 +47,85 @@ const posts = [
 ];
 
 export default function CommunityBoardPage() {
+  const [posts, setPosts] = useState(initialPosts);
+  const [newPostTitle, setNewPostTitle] = useState("");
+  const [newPostContent, setNewPostContent] = useState("");
+  const [isDialogOpen, setDialogOpen] = useState(false);
+
+  const handleCreatePost = () => {
+    if (!newPostTitle.trim() || !newPostContent.trim()) return;
+
+    const newPost = {
+      id: posts.length + 1,
+      author: "Jane Doe",
+      avatar: "https://i.pravatar.cc/150?u=a042581f4e29026704d",
+      handle: "@jane.doe",
+      time: "Just now",
+      title: newPostTitle,
+      content: newPostContent,
+      likes: 0,
+      comments: 0,
+    };
+
+    setPosts([newPost, ...posts]);
+    setNewPostTitle("");
+    setNewPostContent("");
+    setDialogOpen(false);
+  };
+
   return (
     <div className="flex flex-col h-full">
       <header className="flex items-center justify-between p-4 border-b">
         <h1 className="text-2xl font-bold font-headline">Community Board</h1>
-        <Button>
-          <PlusCircle className="mr-2" />
-          New Post
-        </Button>
+        <Dialog open={isDialogOpen} onOpenChange={setDialogOpen}>
+          <DialogTrigger asChild>
+            <Button>
+              <PlusCircle className="mr-2" />
+              New Post
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-[425px]">
+            <DialogHeader>
+              <DialogTitle>Create a New Post</DialogTitle>
+              <DialogDescription>
+                Share an update or announcement with your community.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="title" className="text-right">
+                  Title
+                </Label>
+                <Input
+                  id="title"
+                  value={newPostTitle}
+                  onChange={(e) => setNewPostTitle(e.target.value)}
+                  className="col-span-3"
+                  placeholder="e.g. Lost Dog"
+                />
+              </div>
+              <div className="grid grid-cols-4 items-start gap-4">
+                <Label htmlFor="content" className="text-right pt-2">
+                  Content
+                </Label>
+                <Textarea
+                  id="content"
+                  value={newPostContent}
+                  onChange={(e) => setNewPostContent(e.target.value)}
+                  className="col-span-3"
+                  placeholder="What's on your mind?"
+                  rows={5}
+                />
+              </div>
+            </div>
+            <DialogFooter>
+              <DialogClose asChild>
+                 <Button type="button" variant="secondary">Cancel</Button>
+              </DialogClose>
+              <Button type="button" onClick={handleCreatePost}>Create Post</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </header>
       <main className="flex-1 overflow-y-auto p-4 md:p-6">
         <div className="space-y-6">
