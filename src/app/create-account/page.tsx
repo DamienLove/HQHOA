@@ -22,12 +22,6 @@ const accountTypes = [
     description: "For property owners who are members of the HOA.",
     href: "/create-account/resident",
   },
-  {
-    icon: KeyRound,
-    title: "Tenant / Landlord",
-    description: "For renters or landlords who need access to relevant information.",
-    href: "#",
-  },
 ];
 
 const Logo = () => (
