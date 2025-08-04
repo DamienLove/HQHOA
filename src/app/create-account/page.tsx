@@ -36,9 +36,13 @@ const Logo = () => (
     strokeLinejoin="round"
     className="h-8 w-8"
   >
-    <path d="M12 2L2 7l10 5 10-5-10-5z" />
-    <path d="M2 17l10 5 10-5" />
-    <path d="M2 12l10 5 10-5" />
+    <path d="M2 13.5V6.5C2 5.39543 2.89543 4.5 4 4.5H12" />
+    <path d="M20 4.5H12" />
+    <path d="M20 4.5V17.5C20 18.6046 19.1046 19.5 18 19.5H12" />
+    <path d="M12 4.5V19.5" />
+    <path d="M12 19.5H4C2.89543 19.5 2 18.6046 2 17.5V13.5" />
+    <path d="M8 12H16" />
+    <path d="M8 9H16" />
   </svg>
 );
 
@@ -54,7 +58,7 @@ export default function CreateAccountPage() {
                 <Logo />
               </div>
               <h1 className="text-4xl font-bold font-headline tracking-tighter">
-                Better HOA
+                Head HOA
               </h1>
             </div>
             <CardTitle className="text-2xl font-headline">
@@ -97,7 +101,7 @@ export default function CreateAccountPage() {
         </Card>
       </div>
        <footer className="mt-8 text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Better HOA. All Rights Reserved.
+        © {new Date().getFullYear()} Head HOA. All Rights Reserved.
       </footer>
     </main>
   );

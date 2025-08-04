@@ -40,9 +40,13 @@ const Logo = () => (
     strokeLinejoin="round"
     className="h-6 w-6"
   >
-    <path d="M12 2L2 7l10 5 10-5-10-5z" />
-    <path d="M2 17l10 5 10-5" />
-    <path d="M2 12l10 5 10-5" />
+    <path d="M2 13.5V6.5C2 5.39543 2.89543 4.5 4 4.5H12" />
+    <path d="M20 4.5H12" />
+    <path d="M20 4.5V17.5C20 18.6046 19.1046 19.5 18 19.5H12" />
+    <path d="M12 4.5V19.5" />
+    <path d="M12 19.5H4C2.89543 19.5 2 18.6046 2 17.5V13.5" />
+    <path d="M8 12H16" />
+    <path d="M8 9H16" />
   </svg>
 );
 
@@ -68,7 +72,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <div className="p-2 rounded-lg bg-primary/20 text-primary">
                 <Logo />
               </div>
-              <h1 className="text-xl font-bold font-headline tracking-tighter">Better HOA</h1>
+              <h1 className="text-xl font-bold font-headline tracking-tighter">Head HOA</h1>
             </Link>
         </SidebarHeader>
         <SidebarContent>
@@ -118,7 +122,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="p-1.5 rounded-lg bg-primary/20 text-primary">
               <Logo />
             </div>
-            <h1 className="text-lg font-bold font-headline tracking-tighter">Better HOA</h1>
+            <h1 className="text-lg font-bold font-headline tracking-tighter">Head HOA</h1>
           </Link>
         </div>
         <div className="h-[calc(100vh-53px)] md:h-screen overflow-hidden">
