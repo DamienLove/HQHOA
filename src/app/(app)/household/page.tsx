@@ -14,14 +14,15 @@ import { UserPlus, Edit, Shield } from "lucide-react";
 interface Member {
   id: number;
   name: string;
+  email: string;
   role: "Homeowner" | "Spouse" | "Child" | "Board Member";
   avatar: string;
 }
 
 const initialMembers: Member[] = [
-  { id: 1, name: "Jane Doe", role: "Board Member", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026704d" },
-  { id: 2, name: "John Doe", role: "Spouse", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026704c" },
-  { id: 3, name: "Jimmy Doe", role: "Child", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026704a" },
+  { id: 1, name: "Jane Doe", email: "jane.doe@email.com", role: "Board Member", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026704d" },
+  { id: 2, name: "John Doe", email: "john.doe@email.com", role: "Spouse", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026704c" },
+  { id: 3, name: "Jimmy Doe", email: "jimmy.doe@email.com", role: "Child", avatar: "https://i.pravatar.cc/150?u=a042581f4e29026704a" },
 ];
 
 type UserRole = 'HOA' | 'RESIDENT';
@@ -33,6 +34,7 @@ export default function HouseholdPage() {
   
   const [isAddMemberDialogOpen, setAddMemberDialogOpen] = useState(false);
   const [newMemberName, setNewMemberName] = useState("");
+  const [newMemberEmail, setNewMemberEmail] = useState("");
   const [newMemberRole, setNewMemberRole] = useState<Member['role'] | ''>('');
 
 
@@ -55,17 +57,19 @@ export default function HouseholdPage() {
   }
 
   const handleAddMember = () => {
-    if (!newMemberName.trim() || !newMemberRole) return;
+    if (!newMemberName.trim() || !newMemberEmail.trim() || !newMemberRole) return;
 
     const newMember: Member = {
       id: members.length + 1,
       name: newMemberName,
+      email: newMemberEmail,
       role: newMemberRole as Member['role'],
       avatar: `https://i.pravatar.cc/150?u=${new Date().getTime()}`, // unique avatar
     };
 
     setMembers([...members, newMember]);
     setNewMemberName("");
+    setNewMemberEmail("");
     setNewMemberRole("");
     setAddMemberDialogOpen(false);
   };
@@ -120,7 +124,7 @@ export default function HouseholdPage() {
                 <DialogContent>
                   <DialogHeader>
                     <DialogTitle>Add a New Household Member</DialogTitle>
-                    <DialogDescription>Invite a family member or resident to your household.</DialogDescription>
+                    <DialogDescription>Invite a family member or resident to your household by email.</DialogDescription>
                   </DialogHeader>
                   <div className="grid gap-4 py-4">
                     <div className="space-y-2">
@@ -130,6 +134,16 @@ export default function HouseholdPage() {
                             value={newMemberName}
                             onChange={(e) => setNewMemberName(e.target.value)}
                             placeholder="e.g. John Doe"
+                        />
+                    </div>
+                     <div className="space-y-2">
+                        <Label htmlFor="new-member-email">Email Address</Label>
+                        <Input 
+                            id="new-member-email"
+                            type="email"
+                            value={newMemberEmail}
+                            onChange={(e) => setNewMemberEmail(e.target.value)}
+                            placeholder="e.g. john.doe@email.com"
                         />
                     </div>
                     <div className="space-y-2">
@@ -150,7 +164,7 @@ export default function HouseholdPage() {
                     <DialogClose asChild>
                         <Button variant="secondary">Cancel</Button>
                     </DialogClose>
-                    <Button onClick={handleAddMember} disabled={!newMemberName || !newMemberRole}>Add Member</Button>
+                    <Button onClick={handleAddMember} disabled={!newMemberName || !newMemberEmail || !newMemberRole}>Add Member</Button>
                   </DialogFooter>
                 </DialogContent>
               </Dialog>
