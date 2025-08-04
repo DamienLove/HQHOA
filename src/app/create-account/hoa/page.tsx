@@ -24,8 +24,9 @@ const Logo = () => (
     strokeLinejoin="round"
     className="h-8 w-8"
   >
-    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-    <polyline points="9 22 9 12 15 12 15 22" />
+    <path d="M12 2L2 7l10 5 10-5-10-5z" />
+    <path d="M2 17l10 5 10-5" />
+    <path d="M2 12l10 5 10-5" />
   </svg>
 );
 
@@ -40,7 +41,7 @@ export default function CreateHoaAccountPage() {
                 <Logo />
               </div>
               <h1 className="text-4xl font-bold font-headline tracking-tighter">
-                Better HOA
+                HOAS Connect
               </h1>
             </div>
             <CardTitle className="text-2xl font-headline">
@@ -103,7 +104,7 @@ export default function CreateHoaAccountPage() {
         </Card>
       </div>
        <footer className="mt-8 text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Better HOA. All Rights Reserved.
+        © {new Date().getFullYear()} HOAS Connect. All Rights Reserved.
       </footer>
     </main>
   );

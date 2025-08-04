@@ -30,7 +30,7 @@ import { usePathname } from "next/navigation";
 import Link from 'next/link';
 
 const Logo = () => (
-  <svg
+    <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
     fill="none"
@@ -40,8 +40,9 @@ const Logo = () => (
     strokeLinejoin="round"
     className="h-6 w-6"
   >
-    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-    <polyline points="9 22 9 12 15 12 15 22" />
+    <path d="M12 2L2 7l10 5 10-5-10-5z" />
+    <path d="M2 17l10 5 10-5" />
+    <path d="M2 12l10 5 10-5" />
   </svg>
 );
 
@@ -67,7 +68,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <div className="p-2 rounded-lg bg-primary/20 text-primary">
                 <Logo />
               </div>
-              <h1 className="text-xl font-bold font-headline tracking-tighter">Better HOA</h1>
+              <h1 className="text-xl font-bold font-headline tracking-tighter">HOAS Connect</h1>
             </Link>
         </SidebarHeader>
         <SidebarContent>
@@ -117,7 +118,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="p-1.5 rounded-lg bg-primary/20 text-primary">
               <Logo />
             </div>
-            <h1 className="text-lg font-bold font-headline tracking-tighter">Better HOA</h1>
+            <h1 className="text-lg font-bold font-headline tracking-tighter">HOAS Connect</h1>
           </Link>
         </div>
         <div className="h-[calc(100vh-53px)] md:h-screen overflow-hidden">
