@@ -8,6 +8,14 @@ import { Building, Users, Home, Mail, Phone, UserPlus } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogTrigger, DialogClose } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 
 interface Household {
@@ -129,32 +137,37 @@ export default function HoaProfilePage() {
           </CardContent>
         </Card>
 
-        <div>
-            <h2 className="text-xl font-bold font-headline mb-4">Connected Households ({households.length})</h2>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {households.map((household) => (
-                <Card key={household.id} className="transition-shadow hover:shadow-lg">
-                  <CardHeader>
-                      <CardTitle className="text-lg">{household.address}</CardTitle>
-                      <CardDescription>Lot #{household.lot}</CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="text-sm">
-                        <p className="text-muted-foreground">Primary Contact</p>
-                        <p className="font-semibold">{household.primaryContact}</p>
-                    </div>
-                    <div className="flex items-center justify-between text-sm">
-                        <div className="flex items-center gap-2 text-muted-foreground">
-                            <Users className="h-4 w-4" />
-                            <span>{household.members} Members</span>
-                        </div>
-                        <Button variant="outline" size="sm">View Household</Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
+        <Card>
+          <CardHeader>
+            <h2 className="text-xl font-bold font-headline">Connected Households ({households.length})</h2>
+          </CardHeader>
+          <CardContent>
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead>Address</TableHead>
+                        <TableHead>Lot #</TableHead>
+                        <TableHead>Primary Contact</TableHead>
+                        <TableHead>Members</TableHead>
+                        <TableHead className="text-right">Action</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {households.map((household) => (
+                        <TableRow key={household.id}>
+                            <TableCell className="font-medium">{household.address}</TableCell>
+                            <TableCell>{household.lot}</TableCell>
+                            <TableCell>{household.primaryContact}</TableCell>
+                            <TableCell>{household.members}</TableCell>
+                            <TableCell className="text-right">
+                                <Button variant="outline" size="sm">View</Button>
+                            </TableCell>
+                        </TableRow>
+                    ))}
+                </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
       </main>
     </div>
   );
