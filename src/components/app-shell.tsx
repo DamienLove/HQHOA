@@ -49,10 +49,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   const menuItems = [
+    { href: "/hoa", label: "HOA Profile", icon: Building },
     { href: "/household", label: "My Household", icon: Users },
     { href: "/community-board", label: "Community Board", icon: LayoutDashboard },
+    { href: "/projects", label: "Projects", icon: ClipboardCheck },
     { href: "/documents", label: "Documents", icon: FileText },
     { href: "/voting", label: "Voting", icon: Vote },
+    { href: "/finances", label: "Finances", icon: Wallet },
     { href: "/messages", label: "Messages", icon: MessageCircle },
   ];
 
@@ -60,7 +63,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader className="p-4">
-            <Link href="/household" className="flex items-center gap-3">
+            <Link href="/hoa" className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-primary/20 text-primary">
                 <Logo />
               </div>
@@ -110,7 +113,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <SidebarInset>
         <div className="flex items-center gap-4 md:hidden p-2 border-b">
           <SidebarTrigger/>
-          <Link href="/household" className="flex items-center gap-2">
+          <Link href="/hoa" className="flex items-center gap-2">
             <div className="p-1.5 rounded-lg bg-primary/20 text-primary">
               <Logo />
             </div>
