@@ -18,6 +18,9 @@ interface Document {
   url?: string;
 }
 
+// In a real application, this would come from your authentication context
+type UserRole = 'HOA' | 'RESIDENT';
+
 const initialDocuments: Document[] = [
   { id: 1, title: "Master Insurance Policy 2024", type: "PDF", size: "2.5 MB", icon: FileText, date: "2024-01-15" },
   { id: 2, title: "HOA Bylaws (Amended 2023)", type: "PDF", size: "1.2 MB", icon: FileText, date: "2023-08-20" },
@@ -55,6 +58,9 @@ export default function DocumentsPage() {
   const [newDocumentFile, setNewDocumentFile] = useState<File | null>(null);
   const [newDocumentTitle, setNewDocumentTitle] = useState("");
   const [isUploadDialogOpen, setUploadDialogOpen] = useState(false);
+  
+  // Simulate the user's role. In a real app, you'd get this from an auth hook.
+  const [userRole] = useState<UserRole>('HOA');
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files?.[0]) {
@@ -91,6 +97,7 @@ export default function DocumentsPage() {
           <h1 className="text-2xl font-bold font-headline">HOA Documents</h1>
           <p className="text-muted-foreground">Access important community documents and insurance files.</p>
         </div>
+        {userRole === 'HOA' && (
          <Dialog open={isUploadDialogOpen} onOpenChange={setUploadDialogOpen}>
           <DialogTrigger asChild>
             <Button>
@@ -132,6 +139,7 @@ export default function DocumentsPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+        )}
       </header>
       <main className="flex-1 overflow-y-auto p-4 md:p-6">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
