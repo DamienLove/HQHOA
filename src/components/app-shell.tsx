@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -21,6 +22,7 @@ import {
   LayoutDashboard,
   LogOut,
   Building,
+  ClipboardCheck
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { usePathname } from "next/navigation";
@@ -46,12 +48,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   const menuItems = [
+    { href: "/hoa", label: "HOA Profile", icon: Building },
+    { href: "/projects", label: "Projects", icon: ClipboardCheck },
+    { href: "/finances", label: "Finances", icon: Wallet },
+    { href: "/documents", label: "Documents", icon: FileText },
     { href: "/community-board", label: "Community Board", icon: LayoutDashboard },
     { href: "/messages", label: "Messages", icon: MessageCircle },
-    { href: "/documents", label: "Documents", icon: FileText },
-    { href: "/finances", label: "Finances", icon: Wallet },
     { href: "/household", label: "My Household", icon: Users },
-    { href: "/hoa", label: "HOA Profile", icon: Building },
   ];
 
   return (
