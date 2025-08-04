@@ -78,7 +78,7 @@ export default function ProjectsPage() {
   const [newProjectBudget, setNewProjectBudget] = useState("");
 
   // Simulate user role. Change to 'RESIDENT' to see the homeowner view.
-  const [userRole] = useState<UserRole>('HOA');
+  const [userRole] = useState<UserRole>('RESIDENT');
 
   const handleCreateProject = () => {
     if (!newProjectTitle.trim() || !newProjectDescription.trim() || userRole !== 'HOA') return;
@@ -101,7 +101,7 @@ export default function ProjectsPage() {
   }
   
   const handleSuggestProject = () => {
-     if (!newProjectTitle.trim() || !newProjectDescription.trim() || userRole !== 'RESIDENT') return;
+     if (!newProjectTitle.trim() || !newProjectDescription.trim()) return;
      // In a real app, this would likely send a notification or create a suggestion entry
      console.log("Project Suggestion:", { title: newProjectTitle, description: newProjectDescription });
      alert("Thank you for your suggestion! It has been sent to the HOA board for review.");

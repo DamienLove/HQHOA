@@ -1,4 +1,7 @@
 
+'use client';
+
+import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -40,7 +43,12 @@ const statusStyles = {
     Closed: "bg-muted-foreground",
 }
 
+type UserRole = 'HOA' | 'RESIDENT';
+
 export default function VotingPage() {
+  // Simulate user role. In a real app, you'd get this from an auth hook.
+  const [userRole] = useState<UserRole>('RESIDENT');
+
   return (
     <div className="flex flex-col h-full">
       <header className="flex items-center justify-between p-4 border-b">
@@ -48,10 +56,12 @@ export default function VotingPage() {
             <h1 className="text-2xl font-bold font-headline">Voting & Ballots</h1>
             <p className="text-muted-foreground">Participate in community decisions and view past results.</p>
         </div>
-        <Button>
-          <PlusCircle className="mr-2" />
-          New Ballot
-        </Button>
+        {userRole === 'HOA' && (
+          <Button>
+            <PlusCircle className="mr-2" />
+            New Ballot
+          </Button>
+        )}
       </header>
       <main className="flex-1 overflow-y-auto p-4 md:p-6">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -68,9 +78,9 @@ export default function VotingPage() {
                  <div className="text-sm text-muted-foreground">
                     Voting closes: {new Date(poll.endDate).toLocaleDateString()}
                  </div>
-                <Button variant="outline" className="w-full mt-4">
+                <Button variant="outline" className="w-full mt-4" disabled={poll.status === 'Closed'}>
                   <FileText className="mr-2 h-4 w-4" />
-                  View Ballot
+                  {poll.status === 'Active' ? 'View Ballot' : 'View Results'}
                 </Button>
               </CardContent>
             </Card>
