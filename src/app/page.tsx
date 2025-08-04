@@ -66,7 +66,7 @@ export default function LoginPage() {
                 <Input id="password" type="password" required />
               </div>
               <Button className="w-full" size="lg" asChild>
-                <Link href="/hoa">
+                <Link href="/community-board">
                   <LogIn className="mr-2 h-5 w-5" />
                   Sign In
                 </Link>
