@@ -63,12 +63,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader className="p-4">
-            <div className="flex items-center gap-3">
+            <Link href="/hoa" className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-primary/20 text-primary">
                 <Logo />
               </div>
               <h1 className="text-xl font-bold font-headline tracking-tighter">HOAme</h1>
-            </div>
+            </Link>
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
@@ -113,12 +113,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <SidebarInset>
         <div className="flex items-center gap-4 md:hidden p-2 border-b">
           <SidebarTrigger/>
-          <div className="flex items-center gap-2">
+          <Link href="/hoa" className="flex items-center gap-2">
             <div className="p-1.5 rounded-lg bg-primary/20 text-primary">
               <Logo />
             </div>
             <h1 className="text-lg font-bold font-headline tracking-tighter">HOAme</h1>
-          </div>
+          </Link>
         </div>
         <div className="h-[calc(100vh-53px)] md:h-screen overflow-hidden">
           {children}
